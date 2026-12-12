@@ -1,0 +1,106 @@
+{
+  "census": {
+    "1": {
+      "total": 1,
+      "without_internal_monus": 0
+    },
+    "2": {
+      "total": 1,
+      "without_internal_monus": 0
+    },
+    "3": {
+      "total": 4,
+      "without_internal_monus": 0
+    },
+    "4": {
+      "total": 57,
+      "without_internal_monus": 10
+    }
+  },
+  "changed_entries": [
+    [
+      2,
+      2
+    ]
+  ],
+  "proper": {
+    "ambient_card": 6,
+    "extra_comparisons": [],
+    "image": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "missing_residuals": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "residual_triples": 216
+  },
+  "twin": {
+    "ambient_card": 9,
+    "extra_comparisons": [
+      [
+        1,
+        2
+      ]
+    ],
+    "image": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "missing_residuals": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "residual_triples": 729
+  },
+  "without_internal_up_to_relabeling": 5
+}

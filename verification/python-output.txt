@@ -1,0 +1,21 @@
+Python integer arithmetic; assertions enabled.
+PASS: capped-product sample sizes (4, 13) ; altered product and bad rows rejected.
+PASS: all 16 binary relations; general trial accepts, commutative trial rejects.
+empty n 0 faithful True rounds 0 (forced, tested, legal projections) [(0, 3, 3)]
+one n 1 faithful True rounds 1 (forced, tested, legal projections) [(1, 15, 15), (1, 15, 15)]
+unit gate n 2 faithful True rounds 1 (forced, tested, legal projections) [(3, 140, 66), (3, 140, 58)]
+zero and unit n 2 faithful True rounds 1 (forced, tested, legal projections) [(3, 28, 28), (3, 28, 28)]
+two-element ring n 2 faithful False rounds 1 (forced, tested, legal projections) [(4, 28, 13), (4, 28, 7)]
+PASS: all 16 relations on a coincident gate, 2240 direct probes.
+idempotent twin n 4 faithful True rounds 1 (forced, tested, legal projections) [(9, 4356, 596), (9, 4356, 356)]
+involutive, names only n 4 faithful True rounds 1 (forced, tested, legal projections) [(9, 4356, 596), (9, 4356, 356)]
+residual guard n 4 faithful True rounds 2 (forced, tested, legal projections) [(6, 39974, 9073), (8, 39974, 6114), (8, 39974, 2521)]
+matrix units n 4 faithful True rounds 1 (forced, tested, legal projections) [(4, 39974, 4549), (4, 39974, 4549)]
+matrix units with exchange n 4 faithful False rounds 2 (forced, tested, legal projections) [(12, 39974, 2069), (16, 39974, 71), (16, 39974, 31)]
+PASS: only fixed samples are decided.
+PASS: exact census matches small_pairs.json.
+Words: 47 Scalar checks: 308945
+Involutive: forced identifications, rounds, inequalities: ([(1, 2)], 10, 1230)
+Idempotent twin (control): ([], 9, 1118)
+PASS: capped-product sample sizes (47,) ; altered product and bad rows rejected.
+PASS: every ticket for the involutive source on this sample violates distinctness.

@@ -1,0 +1,72 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking Caps
+'MonusTest.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ranks
+'MonusTest.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Words
+Checking Assembly
+'MonusTest.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Necessity
+'MonusTest.rows_of_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Classification
+'MonusTest.Closed.inj' depends on axioms: [propext, Quot.sound]
+'MonusTest.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Finite
+'MonusTest.pack_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.finite_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Checker
+'MonusTest.threshold_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.bounded_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sharp
+'MonusTest.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.unit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Four.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.small_monus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Twin
+'MonusTest.Twin.same_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Twin.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Twin.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Proper
+'MonusTest.Proper.Small.not_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Proper.Small.no_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Proper.Small.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Proper.Small.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Proper.Small.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Boundary
+'MonusTest.Boundary.atom_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Boundary.cancel' depends on axioms: [propext, Quot.sound]
+'MonusTest.Boundary.gap_sq' depends on axioms: [propext, Quot.sound]
+'MonusTest.Boundary.nilpotent' depends on axioms: [propext, Quot.sound]
+'MonusTest.Boundary.square_top' depends on axioms: [propext, Quot.sound]
+Checking SmallCases
+'MonusTest.SmallCases.Shape.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.SmallCases.Shape.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.SmallCases.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.SmallCases.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.SmallCases.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bounds
+'MonusTest.Bounds.footprint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Bounds.ticket_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Bounds.ticket_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Eliminate
+'MonusTest.forced_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.assemble_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.prune_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.pruning_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SensorBounds
+'MonusTest.Bounds.sensor_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Bounds.sensor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Bounds.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Bounds.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reach
+'MonusTest.Net.seed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Net.preset_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Net.graph_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Net.arc_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Net.reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusTest.Net.step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 17 modules; 52 axiom reports; fresh local objects.

@@ -1,0 +1,290 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=29mm,right=29mm,headheight=13pt,headsep=8mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{133F5B}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Finite Threshold Tests for Monus Extensions of Semirings},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.09}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\wo}{\mathcal W}
+\newcommand{\mat}{\mathsf A}
+\newcommand{\Reach}{\mathsf H}
+\newcommand{\gr}{\mathsf g}
+\newcommand{\po}{\preccurlyeq}
+\newcommand{\bx}[1]{\langle#1\rangle}
+\newcommand{\mi}{\mathbin{\dot{-}}}
+\newcommand{\emw}{\varepsilon}
+\newcommand{\hw}{\operatorname{hit}}
+\newcommand{\dg}{\mathfrak D}
+\newcommand{\sct}[2]{\par\vspace{4pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\qend}{\hfill\(\square\)}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Finite Threshold Tests for Monus Extensions of Semirings}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Algebra and logic\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11pt}{13.8pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries RESEARCH NOTE \enspace / \enspace VERSION 1.0.0 \hfill 12 December 2026}\par
+\vspace{5pt}
+{\huge\color{ink}\bfseries Finite Threshold Tests for\\[4pt]Monus Extensions of Semirings}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}\par
+\vspace{4pt}{\color{accent}\hrule}\vspace{7pt}
+\lead{Abstract.} We characterize the semirings that embed in semirings with monus. On each finite sample of \(n\) formal words, a scalar test assigns integer weights up to \(2(n+1)\). Whether a sum hits a threshold must agree with whether the two weights reach it. Iterating forced implications between words for \(n^2\) rounds suffices: an embedding exists precisely when no sample identifies two distinct input elements. The argument uses a separation theorem for the additive monoid, not a representation by linearly ordered semirings. At cardinality at most four, naturally ordered semirings admit a simpler description: they embed exactly when they have internal monus or their multiplication is idempotent.
+
+\sct{1}{The extension problem}
+
+A semiring here has a commutative additive monoid, an associative multiplication with unit, both distributive laws and absorbing zero. We allow \(0=1\). Its natural preorder is
+\[
+ x\le y\quad\Longleftrightarrow\quad y=x+u\ \text{for some }u.
+\]
+A semiring \emph{with monus} has antisymmetric natural order and an operation satisfying
+\[
+ (x\mi y)\le z\quad\Longleftrightarrow\quad x\le y+z. \tag{1}
+\]
+In particular, \(x\mi y\) is the least possible supplement. We impose no distribution of multiplication over monus. See Geerts and Poggi [2] for the commutative convention, and Kowalski [1, §3.12] for the additive structure, a dual hoop.
+
+Aglianò [1, §4.3] asks which semirings are subreducts: can one embed \(S\) by an injective map preserving \(0,1,+,\cdot\) into such a semiring? The image need not contain the target differences. Its natural order need not even reflect comparisons in the target. The source must nevertheless have antisymmetric natural order, since the map preserves all natural comparisons.
+
+\lead{Theorem A.} For every semiring \(S\), the following conditions are equivalent.
+\begin{enumerate}
+\item \(S\) embeds in a semiring with monus.
+\item Every finite sample admits the bounded integer matrix of §2.
+\item On every finite sample, the single-row procedure of §5 leaves distinct input names distinct.
+\end{enumerate}
+If multiplication must commute in the target, use the extra test indicated in §2. Both versions apply to infinite sources. This is an infinite family of finite tests: we give no uniform cutoff on sample size and make no finite-basis claim.
+
+\newpage
+\sct{2}{A finite threshold matrix}
+
+Form words \(\wo(S)\) by the following inductive grammar. A letter names an input \(a\in S\), or is a fresh letter of one of two kinds indexed by two previously formed words. Write \(\bx a,J(x,y),D(x,y)\) for the respective \emph{one-letter words}. Juxtaposition is concatenation of words; \(\emw\) is the empty word and \(o=\bx 0\). The syntax allows a formal sum and a formal difference, but their letters have no values assigned in any unknown algebra.
+
+Fix any finite \(F\subseteq\wo(S)\), \(n=|F|\). To specify a convenient footprint, write \(a(x)=a\) for \(x=\bx a\) and \(a(x)=0\) otherwise. Grow a set \(U\) by retaining it, adjoining \(o,\emw,\bx 1\) and adjoining, for each \(x,y\in U\), the five words
+\[
+ J(x,y),\quad D(x,y),\quad xy,\quad
+ \bx{a(x)+a(y)},\quad \bx{a(x)a(y)}.
+\]
+Call the result \(\gr(U)\). All columns read below lie in \(P=\gr(\gr(F))\), so \(|P|\le f(f(n))\) for \(f(n)=n+3+5n^2\). Only operations of the given semiring enter this construction.
+
+\lead{Data.} For each \(i\in F^2\) take a cap \(c_i\) and a weight \(w_i(x)\) for \(x\in P\), all integers with \(0\le w_i(x)\le c_i\le 2(n+1)\). Write
+\[
+ h(x)=\{i:w_i(x)=c_i\},\qquad
+ x\po y\ \Longleftrightarrow\ h(x)\subseteq h(y),\qquad
+ x\equiv y\ \Longleftrightarrow\ h(x)=h(y).
+\]
+A cap-zero row hits every column. For the following tests \(x,y,z\) range over \(F\), not over all of \(P\). Displayed outputs need not lie in \(F\) unless stated.
+
+\lead{Weights and addition.} For every row require \(w_i(o)=0\) and
+\[
+ x\po y\ \Longrightarrow\ w_i(x)\le w_i(y),\qquad
+ i\in h(J(x,y))\ \Longleftrightarrow\ c_i\le w_i(x)+w_i(y). \tag{2}
+\]
+Only saturation is prescribed, not the numerical sum below the cap.
+
+\lead{Identities and contexts.} Require
+\[
+\begin{aligned}
+ J(J(x,y),z)&\equiv J(x,J(y,z)), & ox&\equiv xo\equiv o,\\
+ xJ(y,z)&\equiv J(xy,xz), & J(x,y)z&\equiv J(xz,yz).
+\end{aligned}
+\]
+If \(x\po y\), require \(xz\po yz,\ zx\po zy\) and \(J(x,D(y,x))\po y\). Add \(xy\equiv yx\) only for the commutative-target version.
+
+\lead{Guarded comparison.} When \emph{both} \(D(x,y)\) and \(J(y,z)\) belong to \(F\), require
+\[
+ D(x,y)\po z\quad\Longleftrightarrow\quad x\po J(y,z). \tag{3}
+\]
+
+\lead{Input diagram.} Require \(\bx 1\equiv\emw\). For \(\bx a,\bx b\in F\), require
+\[
+ \bx{a+b}\equiv J(\bx a,\bx b),\quad
+ \bx{ab}\equiv\bx a\bx b,\quad
+ \bx a\equiv\bx b\ \Longrightarrow\ a=b.
+\]
+There is no multiplication table to complete. One checks conditional inclusions between specified finite sets, including for concatenations involving shadow letters.
+
+\newpage
+\sct{3}{Separation in the additive monoid}
+
+The key point is necessity of the \emph{numerical} gate (2). Throughout this section take just a naturally partially ordered commutative monoid with (1). Use \(mx\) for repeated addition.
+
+\lead{Row lemma.} Let \(E\) be finite with \(0\in E\), and \(t\not\le z\). There exist an integer \(c\le2|E|\) and a monotone \(w\) on the whole monoid with values in \(\{0,\ldots,c\}\) such that
+\[
+ w(0)=0,\quad w(t)=c>w(z),\qquad
+ w(x+y)=c\ \Longleftrightarrow\ w(x)+w(y)\ge c\quad(x,y\in E). \tag{4}
+\]
+
+\lead{Relative complements.} Put \(d(x)=t\mi x\). By (1), \(d\) reverses order, \(d^2x\le x\) and \(d^3x=dx\). We use
+\[
+ (x\mi y)\mi u=x\mi(y+u),\quad
+ y+(x\mi y)=x\vee y,\quad
+ x\le y+u\ \Longrightarrow\ x=[x\mi(x\mi y)]+[x\mi y].
+\]
+The first follows by testing upper bounds. The middle expression dominates both arguments; if \(v\) dominates both, write \(v=y+b\), so \(x\mi y\le b\). The last identity uses \(x\mi y\le x\); its summands are bounded by \(y,u\), respectively.
+
+Call \(p\) regular if \(d^2p=p\). Regular elements are below \(t\) and closed under joins, by monotonicity and contraction of \(d^2\). If \(p\le m\) are regular then
+\[
+ m\mi p=(t\mi p)\mi(t\mi m),\quad
+ (t\mi m)+(m\mi p)=t\mi p,\quad m\mi(m\mi p)=p. \tag{5}
+\]
+Indeed \(m=t\mi(t\mi m)\) gives the first identity, and the second uses \(t\mi m\le t\mi p\). Subtracting the second sum from \(t\) gives the third.
+
+\lead{Opposite differences.} For regular \(p,q\), if \(r\le p\mi q\) and \(r\le q\mi p\), then
+\(t\mi r=t\). To see this, take \(m=p\vee q\). Since \(r\le m\mi p,m\mi q\), (5) gives \(m\mi r\ge p,q\); hence \(m\mi r=m\). As \(r\le m\),
+\[
+ (t\mi r)\mi(t\mi m)=m\mi r=m,\qquad
+ t\mi r=(t\mi m)+m=t.
+\]
+The conclusion is invisibility at \(t\), not necessarily \(r=0\). Such invisible elements are closed under finite sums by iterated subtraction. Consequently, for any \(j,k\in\N\),
+\[
+ r\le j(p\mi q),\quad r\le k(q\mi p)
+       \quad\Longrightarrow\quad t\mi r=t. \tag{6}
+\]
+Indeed, split \(r\) under the first sum into \(j\) pieces by the displayed decomposition, and each piece under the second sum into \(k\) pieces. Each subpiece is below both differences. A zero multiple forces \(r=0\).
+
+\lead{Choosing comparisons.} For a slack \(b\) set
+\[
+ H_b(u)\ \Longleftrightarrow\ (\exists j\in\N)\ t\le u+jb,\qquad
+ x\sqsubseteq_b y\ \Longleftrightarrow\ H_b(y+dx).
+\]
+The latter says that \emph{every} translate \(x+u\) satisfying \(H_b\) remains so on replacing \(x\) by \(y\): if \(t\le x+u+jb\), then \(dx\le u+jb\), so the two slack multiples can be added. Conversely, test \(u=dx\).
+
+\newpage
+\lead{Finite orientation.} The translate description makes \(\sqsubseteq_b\) a preorder extending \(\le\), with \(t\) at the top. Its comparisons persist as \(b\) increases, by the definition using \(dx\). Start at \(b=0\) and maintain \(\neg H_b(z)\). For each chosen pair \(u,v\), put \(p=dv,\ q=du\), both regular. Replace \(b\) by either \(b+(p\mi q)\) or \(b+(q\mi p)\). The first gives \(u\sqsubseteq_b v\) at the new slack, the second gives the reverse comparison, by (1).
+
+At least one choice preserves \(\neg H_b(z)\). If both failed with witnesses \(j,k\), put \(s=z+(j+k)b\), using the old slack. Then
+\[
+ t\mi s\le j(p\mi q),\qquad t\mi s\le k(q\mi p).
+\]
+By (6), \(t=t\mi(t\mi s)\le s\), contrary to protection of \(z\). Thus we can make each pair in the finite set \(d(E)\times E\) comparable, without requiring a total order on the monoid.
+
+\lead{The integer ranks.} Fix this final slack and omit the subscript \(b\). We have \(x\) equivalent to \(d^2x\) in the preorder: one direction follows from \(d^2x\le x\), the other from \(t\le dx+d^2x\). Consequently
+\[
+ dx\sqsubseteq y\ \Longleftrightarrow\ H(x+y),\qquad
+ x\sqsubseteq y\ \Longrightarrow\ dy\sqsubseteq dx. \tag{7}
+\]
+The first uses translation equivalence; the second follows by substituting \(y,dx\) for \(x,y\) in the first. Define
+\[
+ k(x)=|\{a\in E:x\not\sqsubseteq a\}|,\quad K=k(t),\quad
+ w(x)=k(x)+K-k(dx),\qquad c=2K.
+\]
+The count \(k\) is monotone for \(\sqsubseteq\) by transitivity; it increases strictly at \(x\sqsubseteq y\), \(y\not\sqsubseteq x\) when \(x\in E\), as witnessed by column \(x\). The same holds for \(w\) by (7). Thus \(0\le w\le c\), \(w(0)=0,\ w(t)=c\), and \(w(dx)=c-w(x)\).
+
+Now \(H(x)\) means \(t\sqsubseteq x\), hence implies \(w(x)=c\). Conversely, if \(\neg H(x)\), then \(dx\not\sqsubseteq0\) by (7). Strictness at \(0\in E\) gives \(w(dx)>0\), hence \(w(x)<c\). This separates \(t,z\). For \(x,y\in E\), comparability of \(dx,y\) and strictness at \(y\) give
+\[
+ H(x+y)\ \Longleftrightarrow\ dx\sqsubseteq y
+ \ \Longleftrightarrow\ w(dx)\le w(y)
+ \ \Longleftrightarrow\ c\le w(x)+w(y).
+\]
+This proves (4). \qend
+
+\lead{Consequence: the midpoint law.} In every such monoid
+\[
+ z\le 2x,\quad z\le 2y\quad\Longrightarrow\quad z\le x+y. \tag{8}
+\]
+Otherwise separate \(t=z\) from \(x+y\) on \(E=\{0,x,y\}\). Both double weights reach the cap, so the mixed sum does too. No additive cancellation is used.
+
+\newpage
+\sct{4}{From extensions to matrices and back}
+
+\lead{Necessity.} Evaluate words in a target of an embedding: input names have their given images, \(J,D\) mean addition and monus, and words multiply from left to right with empty product \(1\). Write \(\bar x\) for the evaluation of \(x\). Apply (4) with \(E=\{0\}\cup\{\bar x:x\in F\}\). For each pair \((u,v)\in F^2\) with \(\bar u\not\le\bar v\), select a row separating them and put its weights on the evaluations of every footprint column. Use cap-zero rows for the other pairs.
+
+The resulting hit inclusions preserve all true comparisons on the footprint and reflect order on pairs from \(F\). Thus inclusion between members of \(F\) implies every row's weight inequality. Equation (4) gives the gates. True identities give the required support equalities. Multiplication preserves natural comparisons by distributivity, and \(x\le y\) entails \(x+(y\mi x)=y\). The guard on (3) puts all four arguments of its two inclusions in \(F\), exactly where reflection holds. The embedding is injective, so the input-name test also passes.
+
+\lead{Sufficiency.} Choose a passing matrix for each \(F\), with no compatibility requirement. Write \(x\preceq_* y\) when the inclusion \(h(x)\subseteq h(y)\) holds for all \(F\) containing some finite \(F_0\) that contains \(x,y\). Here \(F_0\) is chosen once, before \(F\) varies. This is a preorder: for transitivity take the union of the two finite lower bounds. Write \(x\sim y\) for mutual comparison.
+
+Every finite list of true comparisons holds simultaneously on a tail of samples. Enlarge the lower bound to include any words needed in a guard. Thus all displayed identities and conditional inclusions of §2 hold for \(\preceq_*\), including both directions of (3) for every triple. By (2),
+\[
+ J(x,o)\sim x,\qquad J(x,y)\sim J(y,x),\qquad x\preceq_*J(x,y).
+\]
+Indeed adding weight zero preserves saturation, the integer gate is symmetric, and a saturated addend forces saturation. If \(x\preceq_* y\), weight monotonicity and the gate yield \(J(x,z)\preceq_*J(y,z)\). The context rules do the same for products. From (3),
+\[
+ x\preceq_*x',\ y'\preceq_*y\quad\Longrightarrow\quad
+ D(x,y)\preceq_*D(x',y'),
+\]
+since \(x\preceq_* x'\preceq_* J(y',D(x',y'))\preceq_* J(y,D(x',y'))\).
+
+Hence on \(\wo(S)/{\sim}\) the three operations are well-defined. The tests imply the semiring identities; multiplicative associativity and identity already hold for concatenation. The quotient order is natural: \(x\preceq_*y\) implies \(y\sim J(x,D(y,x))\) by the fill rule and (3), and conversely addition can only increase an element. Now (3) is precisely (1). Finally \(a\mapsto[\bx a]\) preserves both operations and constants. If two images coincide, both inclusions hold together on a sample containing both names, and the input test forces equality. This proves the first equivalence in Theorem A. \qend
+
+\newpage
+\sct{5}{One row at a time}
+
+At a fixed sample, a deterministic procedure avoids searching for simultaneously valid rows. For a relation \(R\subseteq F^2\), call one row \emph{legal at \(R\)} as follows. Keep the numerical bounds, zero and gate tests. In all conditional tests use \(R\) for inclusion in an \emph{antecedent}, and interpret each \emph{consequent} inclusion \(u\po v\) as the one-bit implication “hit \(u\) implies hit \(v\)” for this row. Split (3) into two implications; its guard makes both antecedents legitimate. A required equality of supports gives two one-bit implications. Keep weight monotonicity under \(R\). Omit only the last test, that distinct input names remain distinct.
+
+Let \(\Phi(R)\) consist of those pairs of \(F\) for which every legal row satisfies the hit implication. Compute
+\[
+ R_0=\varnothing,\qquad R_{j+1}=R_j\cup\Phi(R_j).
+\]
+Increasing \(R\) can only remove legal rows, so \(\Phi\) is monotone. Hence \(R_j\subseteq\Phi(R_j)\) by induction. A strict step adds at least one of \(n^2\) pairs. Thus \(R=R_{n^2}\) satisfies \(R=\Phi(R)\).
+
+\lead{Theorem B.} A sample passes exactly when no distinct input names in \(F\) are mutually related by \(R\).
+
+Every row of a passing matrix is legal at every stage: by induction all forced pairs already satisfy support inclusion in that matrix. Conversely, for each pair outside \(R\) take a legal row that violates the corresponding implication. Use a cap-zero row for each remaining pair. The resulting support relation on \(F\) equals \(R\): all legal rows respect \(R\), and every nonmember has its witness. Thus the row conditions and the final name check give the full matrix, proving Theorem B and completing Theorem A. \qend
+
+\lead{Cost of a stage.} One may enumerate at most \((2n+3)^{1+|P|}\) scalar rows. In fact it is enough to enumerate the cap and the \(n\) weights on \(F\), at most \((2n+3)^{n+1}\) choices. Discard violations of monotonicity and require weight zero for \(o\in F\). On the footprint draw an arc for each required one-bit implication. Prescribe hit and miss bits on \(F\) by the assigned weights, on \(o\) by weight zero and on \(J(F,F)\) by the gates. With positive cap, the prescribed bits extend exactly when no prescribed miss is reachable from a prescribed hit, allowing paths of length zero. Assign the cap to reached words and zero to the rest outside \(F\). With zero cap all bits are true. These checks are polynomial in the explicit diagram and word data per choice.
+
+\lead{Pure semiring implications.} Run the same procedure on finitely many formal names including \(0,1\), recording chosen equations \(u+v=w\) or \(uv=w\) between names instead of completing a source table. Impose only recorded diagram equations for named operands in \(F\), adjoining their output names to the footprint. Each mutual forcing of two names gives a quasi-identity: the recorded equations imply that the names coincide. Soundness follows by the necessity proof with repeated evaluations allowed, omitting distinctness. For completeness, take the diagram used by a failed sample, one name per distinct value including nested names and recorded outputs, so all syntactic coincidences survive. Thus the resulting enumerable axioms themselves mention only semiring operations. Negative instances are semidecidable for effective presentations with decidable equality.
+
+\newpage
+\sct{6}{The exact four-element boundary}
+
+\lead{Theorem C.} A naturally partially ordered semiring of cardinality at most four embeds in a semiring with monus if and only if it already has monus or \(x^2=x\) for all \(x\). For a commutative target, also require commutativity of the source.
+
+\lead{Shape of the source.} If the source lacks monus, some nonempty set of supplements has no least element. Finiteness then gives incomparable \(x,y\). The four elements \(0,x,y,T=x+y\) are distinct and exhaust the source. Its order is a diamond. If \(1+1=1\), then multiplication gives \(2b=b\) for all \(b\), whence addition is join on the four-element Boolean lattice; set difference gives monus. Thus \(1+1\ne1\), so \(1\) is neither \(0\) nor \(T\). Name the other atom \(a\). Necessarily
+\[
+ 2=3=T=1+a,\qquad 2a\in\{a,T\},\qquad 2a=Ta=a+a^2. \tag{9}
+\]
+Here \(2,3\) denote multiples of the unit. The first equation uses that \(T\) absorbs all sums. We show that only \(a^2=a\) can survive in an extension. Work in the target, identifying elements with their images. We will not assume that \(1,a\) stay incomparable.
+
+\lead{The zero square.} If \(a^2=0\), let \(p=2\mi1\). Then \(p\le1,a\), so \(p^2=0\). Multiplying \(1+p=2\) by \(p\) gives \(p=2p\). Write \(1=p+s\); now \(1+p=2p+s=1\), a contradiction.
+
+\lead{A doubled atom.} If \(a^2=1\) or \(a^2=T\), (9) gives \(2a=2\). Set \(r=1\mi a,\ v=1\mi r\). We have \(r\le a\) by \(1\le2a\), \(v\le a\) by double subtraction, and \(r+v=1\). Hence \(1\le a+v\) gives \(r\le v\). Multiplying \(2a=2\) on the right by \(r,v\) gives
+\[
+ 2r=2(ar)\le 2(av).
+\]
+Applying (8) to \(ar,av\) yields \(2r\le ar+av=a\). Since \(3r=2r\), writing \(a=2r+b\) gives \(a+r=a\). Thus \(1\le a+r=a\) in the target. If \(a^2=1\), multiplication now gives \(a\le1\), contradicting injectivity.
+
+If \(a^2=T\), write \(a=1+d\) with \(d=a\mi1\le1\) because \(a\le2\). We have \(d^2\le d\), and \(3d=2d\). Writing \(1=d+s\) gives \(1+2d=s+3d=s+2d=1+d\). Therefore
+\[
+ T=a^2=1+2d+d^2\le 1+3d=1+d=a,
+\]
+again impossible. This leaves \(a^2=a\); the remaining three elements square to themselves by (9) and the semiring laws.
+
+\newpage
+\lead{Positive cases.} If monus exists internally, use the identity embedding. Otherwise, let \(C_k=\{0,\ldots,k\}\) with addition and multiplication capped at \(k\), and truncated integer subtraction. The operations give a semiring with monus for every \(k\ge1\): capping commutes with addition or multiplication of capped operands followed by recapping, and the order is the ordinary chain. The following maps extend the assignment \(0\mapsto(0,0),\,1\mapsto(1,1)\).
+\[
+\begin{array}{c|c|c|c}
+ \text{source},\ a^2=a & \text{target} & a & T\\\hline
+ 2a=a & C_1\times C_2 &(0,2)&(1,2)\\
+ 2a=T & C_2\times C_2 &(1,2)&(2,2)
+\end{array}
+\]
+Both preserve the displayed sums (9), absorption by \(T\) for addition and the square of \(a\). Products involving \(T=1+1\) are already forced. Both are injective and the targets commute. This proves Theorem C. \qend
+
+\lead{Why the multiplication matters.} In the second row every pair of nonzero elements sums to \(T\). Keep the entire addition and change just \(a^2=a\) to \(a^2=1\). With \(1\) a unit, zero absorbing and \(T\) absorbing among nonzero factors, associativity holds and products of nonzero elements are nonzero; distributivity follows at once. The resulting semiring does not embed. This gives a sharp pair: smaller naturally ordered sources are chains and have internal monus. The second positive embedding introduces \(1\le a\), absent in the source. The first positive embedding reflects order but still lacks internal monus: both \(1,a\) supplement \(1\) to dominate \(a\), whereas \(0\) does not.
+
+\sct{7}{Verification and scope}
+
+The accompanying Lean 4 project uses Mathlib v4.33.1. Within \texttt{MonusTest}, \texttt{row} proves (4), \texttt{threshold\_criterion} the matrix equivalence, \texttt{pruning\_criterion} its single-row version, \texttt{Net.graph\_criterion} the reachability version, and \texttt{SmallCases.four} Theorem C without enumeration. The implementation of the square obstructions uses an alternative cancellation lemma for regular complements. The plain-signature axiom enumeration is a corollary in prose.
+
+The four names alone pass for both squares. Exact Python checks include the small semiring census and a 47-word obstruction to the changed square above. The latter closes inclusion rules, including (8) restricted to available gates, until it forces both inclusions between \(1,a\); the same sample passes for the original square. These experiments illustrate, rather than replace, the universal proofs.
+
+{\small
+\lead{References.} [1] G. Badia et al., eds. \emph{Semirings in Databases, Automata, and Logic}. Dagstuhl Reports 15(2), 89–109 (2025), \href{https://doi.org/10.4230/DagRep.15.2.89}{doi:10.4230/DagRep.15.2.89}. T. Kowalski, §3.12, p. 99; P. Aglianò, §4.3, pp. 105–106.\par
+[2] F. Geerts and A. Poggi. On database query languages for K-relations. \emph{Journal of Applied Logic} 8, 173–185 (2010), \href{https://doi.org/10.1016/j.jal.2009.09.001}{doi:10.1016/j.jal.2009.09.001}, §§2.1 and 3.1.1.\par
+\lead{Disclosure.} This research note, its proofs, code and exposition were developed with substantial AI assistance. Formal verification checks the stated mathematics, not priority or peer review.}
+\end{document}

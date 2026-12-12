@@ -1,0 +1,19 @@
+{
+  "title": "Finite Threshold Tests for Monus Extensions of Semirings",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-12",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "We characterize the unital semirings that embed into semirings with monus, answering the question posed in Dagstuhl Seminar 25081, Section 4.3. A source embeds if and only if no finite sample of formal words forces two distinct input elements to coincide. Each sample is decided using bounded integer thresholds and directed reachability. The characterization is an infinite family of finite tests; it does not imply a uniform finite cutoff or a general decision algorithm. We also classify naturally ordered sources on at most four elements and exhibit two four-element sources with the same addition but opposite embeddability.",
+  "verification": "Lean 4.33.1 checks the embedding criterion, the directed reachability test, and the classification through four elements. An independent cold replay checked 52 declarations with standard axioms. Four exact Python scripts supply regression checks. The pure-semiring implication enumeration is explained in the manuscript, not independently formalized.",
+  "aiDisclosure": "AI tools assisted mathematical exploration, drafting and formalization. The archive is a preprint, not an assertion of peer review."
+}

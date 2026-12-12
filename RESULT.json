@@ -1,0 +1,63 @@
+{
+  "status": "SOLVED",
+  "headline": "A semiring embeds in a semiring with monus iff no finite threshold sample forces distinct names to coincide.",
+  "source": {
+    "report": "Dagstuhl Seminar 25081, Semirings in Databases, Automata, and Logic",
+    "section": "4.3, Subreducts of monus semirings, pp. 105–106",
+    "proposer": "Paolo Aglianò",
+    "doi": "10.4230/DagRep.15.2.89",
+    "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume15/issue02/25081/DagRep.15.2.89/DagRep.15.2.89.pdf#page=17"
+  },
+  "scope": "Injective unital semiring map. Target natural partial order with additive co-residual; multiplication may be noncommutative or requested commutative. No order reflection requirement or law distributing multiplication over monus.",
+  "theorems": {
+    "MonusTest.row": "A monotone integer threshold of height at most twice the sample size separates a failed comparison while detecting hits of every sampled pairwise sum.",
+    "MonusTest.threshold_criterion": "Embedding iff every finite sample admits a matrix with n² rows, cap ≤ 2(n+1), and ≤ f(f(n)) columns, f(n)=n+3+5n².",
+    "MonusTest.pruning_criterion": "Equivalent single-row iteration in n² rounds per sample.",
+    "MonusTest.Net.graph_criterion": "Equivalent projected weight assignment and implication-graph reachability test, at most (2n+3)^(n+1) raw seeds per round.",
+    "MonusTest.SmallCases.four": "For naturally ordered sources with ≤4 elements: after any required commutativity check, embeddable iff internal monus exists or multiplication is idempotent.",
+    "MonusTest.Twin.separation": "The same four-element additive monoid has opposite outcomes when exactly one multiplication entry changes."
+  },
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_files": [
+    "lean/Caps.lean",
+    "lean/Ranks.lean",
+    "lean/Words.lean",
+    "lean/Assembly.lean",
+    "lean/Necessity.lean",
+    "lean/Classification.lean",
+    "lean/Finite.lean",
+    "lean/Checker.lean",
+    "lean/Sharp.lean",
+    "lean/Twin.lean",
+    "lean/Proper.lean",
+    "lean/Boundary.lean",
+    "lean/SmallCases.lean",
+    "lean/Bounds.lean",
+    "lean/Eliminate.lean",
+    "lean/SensorBounds.lean",
+    "lean/Reach.lean"
+  ],
+  "verification": {
+    "strict_build_exit": 0,
+    "axiom_reports": 52,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "python_exit": 0,
+    "exact_checks": "47-word obstruction and control, integer gates, projected row solver, exhaustive small census.",
+    "transcripts": [
+      "verification/lean-output.txt",
+      "verification/python-output.txt"
+    ]
+  },
+  "verify_cmd": "sha256sum -c SHA256SUMS && bash verification/python.sh && (cd lean && lake build) && bash verification/lean.sh",
+  "limits": [
+    "No uniform finite basis or global decision algorithm is asserted.",
+    "Pure semiring quasi-identity enumeration and implementation cost are discussed in prose.",
+    "Python signals are independent regressions, not assumed by the Lean proofs.",
+    "No assertion of priority, publication, or peer review."
+  ]
+}
