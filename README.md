@@ -1,5 +1,7 @@
 # Finite Threshold Tests for Monus Extensions of Semirings
 
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25126781.svg)](https://doi.org/10.5281/zenodo.25126781)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Research note, 12 December 2026
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Formalization](lean/) · [Lean transcript](verification/lean-output.txt) · [Exact computations](verification/python-output.txt) · [Result metadata](RESULT.json)
