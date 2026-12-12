@@ -6,6 +6,8 @@
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Formalization](lean/) · [Lean transcript](verification/lean-output.txt) · [Exact computations](verification/python-output.txt) · [Result metadata](RESULT.json)
 
+**Follow-up:** [Undecidability of Embedding Finite Semirings in Semirings with Monus](https://github.com/zianyan233/monus-embedding-undecidability) shows that no general algorithm can decide this embedding property from finite operation tables when multiplication need not commute, for both arbitrary and finite targets. The infinite family of tests below is a characterization, not a decision procedure.
+
 ## What the question asks
 
 Paolo Aglianò asks in [Dagstuhl Seminar 25081, §4.3, pp. 105–106](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume15/issue02/25081/DagRep.15.2.89/DagRep.15.2.89.pdf#page=17) which semirings are subreducts of semirings with monus. The issue is not just whether the given carrier already contains the least supplement.
